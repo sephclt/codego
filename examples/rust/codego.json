@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Rust example",
+  "diagrams": [
+    {
+      "id": "clamp",
+      "title": "Apply an upper bound",
+      "file": "clamp.mmd",
+      "nodes": {
+        "Start": { "sources": [{ "file": "clamp.rs", "startLine": 1 }] },
+        "Above": {
+          "description": "Check whether the value exceeds the upper bound.",
+          "sources": [{ "file": "clamp.rs", "startLine": 2 }]
+        },
+        "Cap": { "sources": [{ "file": "clamp.rs", "startLine": 3 }] },
+        "Keep": { "sources": [{ "file": "clamp.rs", "startLine": 5 }] }
+      }
+    }
+  ]
+}

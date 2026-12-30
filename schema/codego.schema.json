@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeGo manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "diagrams"],
+  "properties": {
+    "version": { "const": 1 },
+    "title": { "type": "string" },
+    "entry": { "$ref": "#/$defs/name" },
+    "diagrams": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/diagram" }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "\\S" },
+    "position": { "type": "integer", "minimum": 1 },
+    "diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file", "nodes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "file": { "$ref": "#/$defs/name" },
+        "nodes": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/node" }
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        { "required": ["sources"] },
+        { "required": ["description"] },
+        { "required": ["target"] }
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        },
+        "description": { "$ref": "#/$defs/name" },
+        "target": { "$ref": "#/$defs/name" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "startLine"],
+      "dependentRequired": {
+        "startColumn": ["endColumn"],
+        "endColumn": ["startColumn"]
+      },
+      "properties": {
+        "file": { "$ref": "#/$defs/name" },
+        "startLine": { "$ref": "#/$defs/position" },
+        "endLine": { "$ref": "#/$defs/position" },
+        "startColumn": { "$ref": "#/$defs/position" },
+        "endColumn": { "$ref": "#/$defs/position" },
+        "label": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    }
+  }
+}

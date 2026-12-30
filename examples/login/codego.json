@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Login example",
+  "entry": "login",
+  "diagrams": [
+    {
+      "id": "login",
+      "title": "Login flow",
+      "file": "login.mmd",
+      "nodes": {
+        "A": { "sources": [{ "file": "login.py", "startLine": 1 }] },
+        "B": {
+          "description": "Reject a missing user or any other falsy value.",
+          "sources": [{ "file": "login.py", "startLine": 2, "text": "    if not user:" }]
+        },
+        "C": { "sources": [{ "file": "login.py", "startLine": 3 }] },
+        "D": { "sources": [{ "file": "login.py", "startLine": 4 }] }
+      }
+    }
+  ]
+}

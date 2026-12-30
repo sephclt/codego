@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Go example",
+  "diagrams": [
+    {
+      "id": "clamp",
+      "title": "Apply an upper bound",
+      "file": "clamp.mmd",
+      "nodes": {
+        "Start": { "sources": [{ "file": "clamp.go", "startLine": 3 }] },
+        "Above": {
+          "description": "Check whether the value exceeds the upper bound.",
+          "sources": [{ "file": "clamp.go", "startLine": 4 }]
+        },
+        "Cap": { "sources": [{ "file": "clamp.go", "startLine": 5 }] },
+        "Keep": { "sources": [{ "file": "clamp.go", "startLine": 7 }] }
+      }
+    }
+  ]
+}

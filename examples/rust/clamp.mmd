@@ -1,0 +1,4 @@
+flowchart TD
+  Start([Clamp value]) --> Above{Above limit?}
+  Above -->|Yes| Cap[Return limit]
+  Above -->|No| Keep[Keep value]

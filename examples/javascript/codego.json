@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "JavaScript example",
+  "diagrams": [
+    {
+      "id": "clamp",
+      "title": "Apply an upper bound",
+      "file": "clamp.mmd",
+      "nodes": {
+        "Start": { "sources": [{ "file": "clamp.js", "startLine": 1 }] },
+        "Above": {
+          "description": "Check whether the value exceeds the upper bound.",
+          "sources": [{ "file": "clamp.js", "startLine": 2 }]
+        },
+        "Cap": { "sources": [{ "file": "clamp.js", "startLine": 3 }] },
+        "Keep": { "sources": [{ "file": "clamp.js", "startLine": 5 }] }
+      }
+    }
+  ]
+}

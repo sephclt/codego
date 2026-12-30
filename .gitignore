@@ -1,0 +1,9 @@
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/verify-codego/
+/codego
+/codego.exe
+/codego-design.html
+/dist/
+__pycache__/
